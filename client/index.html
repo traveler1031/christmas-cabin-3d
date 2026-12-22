@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#301510">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>我们的圣诞小屋</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 4 17h5L2 26h28l-7-9h5Z' fill='%23265442'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%23ffcb72'/%3E%3Cpath d='M14 26h4v5h-4z' fill='%2380462b'/%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body>
+<main id="cabin">
+  <div id="world">
+    <picture id="flat" hidden><source media="(max-aspect-ratio: 1/1)" srcset="@@portrait@@"><img src="@@landscape@@" id="painting" alt="窗外雪落在山间小镇，屋内炉火正旺，布偶猫雪球睡在圣诞树旁。" draggable="false"></picture>
+    <div id="photoPrints"></div>
+    <canvas id="fx" aria-label="可步行的三维圣诞小屋" tabindex="0"></canvas>
+    <div id="targets"></div>
+  </div>
+  <div id="shade"></div>
+  <section id="hold" class="glass" hidden>
+   <div><strong id="heldTitle"></strong><small id="heldTip"></small></div>
+   <button id="putBack" class="cream">放回原处</button>
+  </section>
+  <button id="stand" class="glass" hidden>起身</button>
+  <div id="waiting" role="status">正在点亮小屋…</div>
+  <header>
+    <h1><svg class="logo" viewBox="0 0 64 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M6 35 28 13l21 22m-37-6v20h32V30M8 39l20-20 17 17M35 20v-8h6v15M22 49V36h10v13M16 40h2m18 0h2M3 50q12-2 18 0t18 0q12-2 21 0M50 46v5M50 18l-7 12h4l-6 9h4l-6 7h22l-6-7h4l-6-9h4z" />
+     <path d="M8 12v11m-5-5h10M48 4v8m-4-4h8M19 6v3m-1.5-1.5h3M59 14v2M29 9q0-3-4-4" stroke="#ffdb8c" stroke-width="1.7"/>
+     <path d="M25 29q-3-4 1-5l2 1 2-1q4 1 1 5l-3 3Z" fill="#e9a46c" stroke="none"/>
+    </svg>我们的圣诞小屋</h1>
+    <button class="glass" id="ourTime" title="查看沙发上方的纪念牌"></button>
+    <nav aria-label="小屋设置">
+      <button class="round glass" id="snow" aria-label="关闭飘雪" aria-pressed="true" title="关闭飘雪"></button>
+      <button class="round glass" id="expand" aria-label="全屏" title="全屏"></button>
+      <button class="cream" id="share"></button>
+    </nav>
+  </header>
+  <footer>
+    <section class="player glass" aria-label="音乐盒">
+      <button class="disc" title="选择曲目" aria-label="选择曲目"><i></i></button>
+      <button id="track" title="选择曲目">平安夜</button>
+      <button id="play" aria-label="播放音乐"></button>
+      <button id="next" aria-label="下一首" title="下一首"></button>
+    </section>
+    <div id="hint"></div>
+    <section class="shortcuts"><button class="glass round" id="quickAlbum" title="照片墙" aria-label="照片墙"></button><button class="glass round" id="home" title="回到初始视角" aria-label="回到初始视角"></button><button class="glass round" id="guide" title="小屋导览" aria-label="小屋导览"></button></section>
+  </footer>
+  <div id="joy" class="glass" aria-label="移动摇杆"><b></b></div>
+  <div class="floating" id="petNote" hidden></div>
+  <div id="burst" aria-hidden="true"></div>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div id="paper"></div></dialog>
+<div id="notice" role="status" aria-live="polite" popover="manual"></div>
+<input id="photos" type="file" accept="image/*" multiple hidden>
+<input id="backup" type="file" accept="application/json,.json" hidden>
+<script id="seed" type="application/json">null</script>
+<script>
+/* SCRIPT */
+</script>
+</body>
+</html>

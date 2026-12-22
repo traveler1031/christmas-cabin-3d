@@ -1,0 +1,21 @@
+{
+  "name": "christmas-cabin-3d",
+  "private": true,
+  "license": "MIT",
+  "description": "A walkable Three.js Christmas cabin with encrypted gift links",
+  "engines": { "node": ">=22.12.0" },
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:pages": "npm run build && node scripts/pages.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.11",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.1"
+  }
+}

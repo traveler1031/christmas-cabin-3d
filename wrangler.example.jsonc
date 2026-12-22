@@ -1,0 +1,8 @@
+{
+  "name": "christmas-cabin-3d",
+  "pages_build_output_dir": "out/pages",
+  "compatibility_date": "2025-11-01",
+  "kv_namespaces": [
+    { "binding": "BUCKET", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
+  ]
+}
