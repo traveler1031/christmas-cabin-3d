@@ -148,7 +148,7 @@ export async function start({buttons,act,openPrint,onMove,source}){
  home.onclick=reset
  await Promise.all(Object.keys(source).filter(k=>k!=='ao').map(async k=>{images[k]=await img(source[k])}))
  const maps=materials(images,canvas)
- maps.ao=globalThis.cabinEdition?await globalThis.cabinEdition.light():Uint8Array.from(atob(source.ao),v=>v.charCodeAt(0))
+ maps.ao=globalThis.cabinEdition?.light?await globalThis.cabinEdition.light():Uint8Array.from(atob(source.ao),v=>v.charCodeAt(0))
  const house=cabin(maps)
  held=hands(house,camera,$('#hold'),matchMedia('(prefers-reduced-motion:reduce)').matches)
  $('#putBack').onclick=()=>held.put()
