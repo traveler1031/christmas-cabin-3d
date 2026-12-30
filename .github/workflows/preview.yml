@@ -1,0 +1,58 @@
+name: Publish cabin preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - 'client/**'
+      - 'scripts/build.mjs'
+      - 'package*.json'
+      - 'LICENSE'
+      - '.github/workflows/preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cabin-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: npm run build
+      - name: Prepare the public visitor view
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+          const html = readFileSync('out/index.html', 'utf8')
+          if (!html.includes('</head>') || !html.includes('cabinEdition')) throw Error('Missing demo entry')
+          mkdirSync('preview')
+          writeFileSync('preview/index.html', html.replace('</head>', '<script>globalThis.cabinEdition={demo:true}</script></head>'))
+          JS
+          cp assets/CREDITS.md preview/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: preview
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
