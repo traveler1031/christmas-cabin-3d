@@ -1,8 +1,12 @@
 # 我们的圣诞小屋 · Christmas Cabin 3D
 
+**[在线体验 · 走进圣诞小屋 →](https://traveler1031.github.io/christmas-cabin-3d/)**
+
 走进雪夜里的木屋，点燃壁炉，在照片墙挂上回忆。拉开柜子的第一格抽屉，还能找到一封藏起来的信。
 
-![圣诞小屋实景，窗边的布偶猫、照片墙与圣诞树](assets/cabin.webp)
+[![圣诞小屋实景，窗边的布偶猫、照片墙与圣诞树](assets/cabin.webp)](https://traveler1031.github.io/christmas-cabin-3d/)
+
+在线预览使用访客模式。想布置自己的小屋并送给朋友，可以按下方说明在本地运行。
 
 A walkable Three.js Christmas cabin with a photo wall, two letters, a music box and encrypted gift links. Works on desktop and mobile.
 
